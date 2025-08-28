@@ -17,16 +17,13 @@ const Register = () => {
       setShowError(true);
       return; // Prevent further execution
     }
-
+  const data = { name, email: Email, password };
     try {
-      const response = await fetch(
-        "https://recipe-app-mern.onrender.com/auth/register",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, email: Email, password }),
-        }
-      );
+      const response = await fetch('http://localhost:2000/auth/register', {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(data)
+});
 
       if (response.ok) {
         const user = await response.json();
